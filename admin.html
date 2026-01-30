@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="app">
+    <div class="header">🧑‍⚕️ Admin Dashboard</div>
+
+    <div class="admin-box">
+        <h3>📊 Statistics</h3>
+
+        <div class="stats">
+            <div class="card">Total Users<br><span id="total"></span></div>
+            <div class="card high">High Risk<br><span id="high"></span></div>
+            <div class="card mid">Medium Risk<br><span id="medium"></span></div>
+            <div class="card low">Low Risk<br><span id="low"></span></div>
+            <button onclick="logout()">🚪 Logout</button>
+
+        </div>
+
+        <h3>📄 Recent Reports</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Risk</th>
+                </tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+        </table>
+
+        <button onclick="clearData()">🗑️ Clear All Data</button>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

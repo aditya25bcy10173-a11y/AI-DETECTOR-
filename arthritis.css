@@ -1,0 +1,105 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #ffd6d6, #fff0f0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chatbot-container {
+    background: #fff;
+    width: 95%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.header {
+    background: #c0392b;
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#quiz-box, #result {
+    padding: 20px;
+    text-align: center;
+}
+
+#question {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.option {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: white;
+    font-size: 16px;
+}
+
+#speakBtn, #pdfBtn, #doctorBtn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    margin: 10px 0;
+    background: #27ae60;
+    color: white;
+    font-size: 16px;
+}
+
+#hospitalType {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Risk Meter */
+.meter {
+    width: 100%;
+    height: 20px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#meter-fill {
+    height: 100%;
+    width: 0%;
+    background: green;
+    transition: width 1s ease, background 0.5s ease;
+}
+
+/* Hospital List */
+#hospitalList {
+    list-style: none;
+    padding: 0;
+}
+
+#hospitalList li {
+    background: #f4f6f7;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}

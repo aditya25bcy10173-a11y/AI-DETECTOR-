@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Medical Chatbot</title>
+    <link rel="stylesheet" href="arthritis.css">
+</head>
+<body>
+
+<div class="chatbot-container">
+    <div class="header">🎗️ arthritis Medical Chatbot</div>
+
+    <div id="quiz-box">
+        <h2 id="question"></h2>
+        <button id="speakBtn" onclick="speakQuestion()">🔊 Hear Question</button>
+
+        <div id="options">
+            <button class="option" onclick="selectAnswer(0)"></button>
+            <button class="option" onclick="selectAnswer(1)"></button>
+            <button class="option" onclick="selectAnswer(2)"></button>
+            <button class="option" onclick="selectAnswer(3)"></button>
+        </div>
+    </div>
+
+    <div id="result" class="hidden">
+        <h2>📊 Cancer Risk Assessment</h2>
+
+        <!-- Risk Meter -->
+        <div class="meter">
+            <div id="meter-fill"></div>
+        </div>
+        <p id="risk-label"></p>
+
+        <p id="score"></p>
+        <h3 id="status"></h3>
+
+        <button id="pdfBtn" onclick="downloadPDF()">🧾 Download Doctor Report</button>
+
+        <select id="hospitalType">
+            <option value="all">🏥 All Hospitals</option>
+            <option value="government">🏛️ Government Hospitals</option>
+            <option value="private">🏥 Private Hospitals</option>
+        </select>
+
+        <button id="doctorBtn" onclick="findDoctorsAdvanced()">🏥 Find Nearby Cancer Hospitals</button>
+
+        <ul id="hospitalList"></ul>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="arthritis.js"></script>
+</body>
+</html>

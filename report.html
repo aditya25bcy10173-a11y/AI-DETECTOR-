@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Report Checker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🧾 Medical Report Checker</h2>
+    <p>Upload your medical report (PDF / Image)</p>
+
+    <input type="file" id="reportFile" accept=".pdf,.png,.jpg,.jpeg">
+    <button onclick="analyzeReport()">Analyze Report</button>
+
+    <div id="loading" class="hidden">🔍 Analyzing report...</div>
+
+    <div id="result" class="hidden">
+        <h3>📊 Current Health Status</h3>
+        <p id="status"></p>
+        <p id="explanation"></p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+h1{
+  font-size:100px;
+  background-color: rgba(7, 7, 7, 0.879);
+    font-weight: bold;
+    display: flex;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    justify-content: center;}
+
+
+
+
+body {
+  margin: 0%;
+  padding: 0%;
+  min-height: 100vh;
+  background: hsl(0, 0%, 4%);
+  color: #9d00ff;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  text-align: center;
+  justify-content: center;
+}
+
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient::before {
+  content: '';
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 24rem;
+  height: 24rem;
+  background: hsla(180, 100%, 50%, 0.05);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.ambient::after {
+  content: '';
+  position: absolute;
+  bottom: 25%;
+  right: 25%;
+  width: 20rem;
+  height: 20rem;
+  background: hsla(270, 60%, 50%, 0.05);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.h1{
+  font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+header {
+  width: 100%;
+  padding: 3rem 0;
+  border-bottom: 1px solid hsla(0, 0%, 20%, 0.3);
+  position: relative;
+  z-index: 10;
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 40rem;
+  width: 100%;
+}
+
+.box-button {
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, hsla(0, 0%, 10%, 0.9), hsla(0, 0%, 5%, 0.95));
+  border: 1px solid hsla(0, 0%, 25%, 0.5);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  font-size: 2.3rem;
+  font-weight: 200;
+  color: rgb(249, 251, 251);
+  font-style:unset;
+  text-decoration: none;
+
+}
+
+.box-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsla(180, 100%, 50%, 0.1), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.box-button:hover::before {
+  opacity: 1;
+}
+
+.box-button:hover {
+  border-color: hsla(180, 100%, 50%, 0.5);
+  box-shadow: 0 0 30px hsla(180, 100%, 50%, 0.2), 0 0 60px hsla(180, 100%, 50%, 0.1), inset 0 0 30px hsla(180, 100%, 50%, 0.05);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.box-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.box-button.clicked {
+  animation: pulse-glow 0.5s ease;
+}
+
+.box-button .icon {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.box-button:hover .icon {
+  opacity: 1;
+  color: hsl(180, 100%, 50%);
+}
+
+.box-button .label {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsla(0, 0%, 95%, 0.8);
+  transition: color 0.3s ease;
+}
+
+.box-button:hover .label {
+  color: hsl(0, 0%, 95%);
+}
+
+footer {
+  padding: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+.footer-line {
+  width: 6rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, hsla(180, 100%, 50%, 0.5), transparent);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 20px hsla(180, 100%, 50%, 0.3); }
+  50% { box-shadow: 0 0 60px hsla(180, 100%, 50%, 0.6); }
+  100% { box-shadow: 0 0 20px hsla(180, 100%, 50%, 0.3); }
+}
+
+@media (max-width: 640px) {
+  .grid { gap: 1rem; }
+  .ambient::before, .ambient::after { width: 12rem; height: 12rem; }
+}

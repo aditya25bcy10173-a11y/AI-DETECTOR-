@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EarlyDetect AI - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="login-card">
+    <h1>EarlyDetect AI</h1>
+    <p class="subtitle">Access your account</p>
+
+    <form id="loginForm">
+      <input type="email" placeholder="Email" required />
+
+      <div class="password-box">
+        <input type="password" id="password" placeholder="Password" required />
+        <span class="toggle" onclick="togglePassword()">👁</span>
+      </div>
+
+      <div class="options">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit">SIGN IN</button>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <p class="register">
+      New here? <a href="#">Create an account</a>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
